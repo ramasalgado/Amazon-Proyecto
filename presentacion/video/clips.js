@@ -139,4 +139,26 @@ const login = async a => { await a.click('[data-act="goLogin"]', { w: 700 }); aw
     await a.click('#kiosk [data-k="help"]', { w: 2600 }); a.mark('help');
     await a.stop();
   });
+
+  /* ---------- E: errores en el locker (solo la pantalla táctil) ---------- */
+  if (which === 'all' || which === 'E') await recorder('E', { width: 700, height: 940 }, 2, async a => {
+    await login(a); await a.p.evaluate(() => { CORE.state.auto = false; FAC.act('ready'); });
+    await a.p.addStyleTag({ content: '.k-sim{display:none!important} #kiosk{background:#0b1017!important}' });
+    await a.p.evaluate(() => KIOSK.open()); await a.wait(400);
+    const k = s => a.click('#kiosk [data-k="' + s + '"]');
+    const digits = async str => { for (const d of str) await a.click('#kiosk [data-k="num"][data-n="' + d + '"]', { w: 230 }); };
+    await a.start(); a.mark('kiosk'); await a.wait(1300);
+    await k('start'); await a.wait(900); await k('toPin'); await a.wait(700); a.mark('pin');
+    await digits('1234'); await a.wait(500);
+    await k('del'); await k('del'); await k('del'); await k('del'); await a.wait(300);
+    await digits('111111'); await a.wait(400); await k('confirm'); await a.wait(2800); a.mark('bad');
+    await k('toPin'); await a.wait(400); await digits('222222'); await k('confirm'); await a.wait(1900);
+    await k('toPin'); await a.wait(400); await digits('333333'); await k('confirm'); await a.p.waitForSelector('#klock'); await a.wait(3200); a.mark('locked');
+    await a.p.evaluate(() => { KIOSK.close(); KIOSK.open(); }); await a.wait(1200); a.mark('home2');
+    await k('start'); await a.wait(800); await k('toPin'); await a.wait(500); await digits('123456'); await k('confirm');
+    await a.p.waitForSelector('#kiosk .k-slot'); await a.wait(2000); a.mark('open');
+    await k('stuck'); await a.wait(2800); a.mark('stuck');
+    await k('help'); await a.wait(3200); a.mark('help');
+    await a.stop();
+  });
 })().catch(e => { console.error(e); process.exit(1); });

@@ -201,12 +201,19 @@ phoneClip(1215,130,830,'B',segB,0.02,'0.02,0.6,up')+`</div>
 <div class="abs" data-win="0.505,0.995" style="inset:0">`+
 st2.map((s,i)=>`<div class="row a h" data-a="${s[1]},0.5,left" ${hl(s[1]+.01)} style="left:100px;top:${280+i*120}px;width:680px;font-size:32px"><span class="num">${i+1}</span><span>${s[0]}</span></div>`).join('')+`
 <div class="wide a" data-a="0.52,0.7,right" style="left:840px;top:200px;width:980px;height:735px"><img ${clip('C',segC,0.52)} style="width:100%;height:100%;object-fit:cover"></div></div>`);}
-/* ---- 13 Alternativas ---- */
-{const A=[['K07-ingresar-codigo','A','Ingresar código','Alternativa al QR',.05,null],['K09-codigo-incorrecto','B','Código incorrecto','Reintentar o pedir ayuda',.16,.19],['K12-casillero-no-abrio','C','No se abrió','Reabrir o contactar a soporte',.55,.62],['K11-ayuda','D','Ayuda','Instrucciones en el locker',.66,.74]];
+/* ---- 13 Alternativas (locker real) ---- */
+{const E=MARKS.E;
+const segE=[['kiosk','pin',0.8],['pin','bad',3.4],['bad','locked',2.8],['locked','open',1.6],['open','stuck',1.4],['stuck','help',1.4]];
+// tiempo de pared (s) en el que el clip llega al instante tClip, con el clip arrancando en at*13
+const wall=(tc)=>{let w=0;for(const g of segE){const f=E[g[0]],t=E[g[1]];if(tc<=t){return w+g[2]*Math.max(0,(tc-f)/(t-f))}w+=g[2]}return w};
+const at0=0.06,d=13,fr=tc=>at0+wall(tc)/d;
+const rows=[['A','Ingresar código',3.4,'num or'],['B','Código incorrecto: reintentar',7.6,'num or'],['!','Tras 3 errores, pausa de 30 s',18.0,'num'],['C','No se abrió: reabrir o soporte',28.7,'num or'],['D','Ayuda en el locker',31.5,'num or']];
 SC.push(head('WIREFLOW · ALTERNATIVAS','Alternativas y <span class="or">errores</span>')+
-A.map((x,i)=>`<div class="abs a h" data-a="${x[4]},0.6,up" ${x[5]?hl(x[5]):''} style="left:${100+i*440}px;top:215px;width:400px"><img src="${I}${x[0]}.png" style="width:370px;display:block;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))"><div style="display:flex;align-items:center;gap:16px;margin-top:14px"><span class="num or">${x[1]}</span><div class="cap"><b style="font-size:28px">${x[2]}</b><span style="font-size:22px">${x[3]}</span></div></div></div>`).join('')+`
-<div class="pill a h" data-a="0.38,0.6,up" ${hl(0.42)} style="left:100px;top:830px;width:850px;height:78px;font-size:29px"><b>3 códigos incorrectos:&nbsp;</b>la pantalla se pausa 30 s</div>
-<div class="pill a h" data-a="0.46,0.6,up" ${hl(0.50)} style="left:980px;top:830px;width:840px;height:78px;font-size:29px"><b>40 s sin tocarla:&nbsp;</b>vuelve al inicio</div>`);}
+rows.map((r,i)=>`<div class="row a h" data-a="${fr(r[2])},0.5,left" ${hl(fr(r[2])+.01)} style="left:100px;top:${250+i*100}px;font-size:32px"><span class="${r[3]}">${r[0]}</span>${r[1]}</div>`).join('')+`
+<div class="pill a h" data-a="0.74,0.6,up" ${hl(0.80)} style="left:100px;top:775px;width:900px;height:72px;font-size:27px;justify-content:flex-start;padding:0 30px"><b>3 códigos incorrectos:&nbsp;</b>la pantalla se pausa 30 segundos</div>
+<div class="pill a h" data-a="0.82,0.6,up" ${hl(0.88)} style="left:100px;top:860px;width:900px;height:72px;font-size:27px;justify-content:flex-start;padding:0 30px"><b>40 s sin tocarla:&nbsp;</b>vuelve a la pantalla de inicio</div>
+<div class="abs a" data-a="0.03,0.9,zoom" style="left:1060px;top:170px;width:730px;height:780px;border-radius:50%;background:var(--pan)"></div>
+<div class="wide a" data-a="0.04,0.8,up" style="left:1130px;top:160px;width:590px;height:793px"><img ${clip('E',segE,at0)} style="width:100%;height:100%;object-fit:cover"></div>`);}
 /* ---- 14 Gracias ---- */
 SC.push(`
 <div class="abs a" data-a="0,0.9,zoom" style="left:1000px;top:90px;width:900px;height:900px;border-radius:50%;background:var(--or)"></div>
