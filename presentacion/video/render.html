@@ -44,7 +44,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-f
 <script src="marks.js"></script>
 <script>
 /* ============ Guion y duraciones (segundos) ============ */
-const D=[12,19,19,23,10,11,12,14,16,12,10,26,13,6];
+const D=[12,19,19,23,10,11,12,14,20,12,10,32,22,6];
 const SUB=[
 "Hola, soy Santiago y les presento Amazon Hub Locker, una experiencia de retiro de pedidos pensada para que tus pedidos lleguen en tus tiempos.",
 "El problema es que las entregas no se adaptan al usuario. Quien estudia y trabaja pasa el día afuera: hay horarios cambiantes, entregas fallidas y paquetes expuestos en la puerta. La pregunta es: ¿cómo dejamos que el usuario decida dónde y cuándo retirar?",
@@ -54,11 +54,11 @@ const SUB=[
 "El sistema de diseño usa el logo de Amazon, un azul oscuro y el naranja de la marca, con colores de estado, y la tipografía Amazon Ember.",
 "Los componentes son botones, filtros, tarjetas de locker, avisos de estado, barra de navegación e íconos de trazo simple, siempre con un tono claro y cercano.",
 "El recorrido empieza con el flujo de compra que Amazon ya conoce: iniciar sesión, buscar, elegir producto, carrito y checkout. La novedad aparece en el método de entrega.",
-"Ahí el usuario elige Amazon Hub Locker, indica su barrio y ve los lockers cercanos, en lista o en mapa. Mira el detalle, confirma la entrega y paga. Es decir: elige dónde retirar antes de pagar.",
+"Ahí el usuario elige Amazon Hub Locker, indica su barrio y ve los lockers cercanos, en lista o en mapa. Mira el detalle, confirma la entrega y paga. Es decir: elige dónde retirar antes de pagar, todo desde el celular y en pocos pasos.",
 "El Hub Locker es un sistema modular con pantalla táctil de 17 pulgadas, compartimentos de cuatro tamaños, escáner de QR y seguridad las 24 horas.",
 "Lo ubicamos donde el usuario ya está: en supermercados, para retirar mientras hace sus compras, y en universidades, entre clases.",
-"Mientras espera, sigue al camión en el mapa. Cuando el pedido llega, recibe una notificación y tiene 72 horas para retirarlo. En el locker toca “Retirar mi pedido”, escanea el QR o escribe el código de seis dígitos. Se abre el casillero, retira su paquete, cierra la puerta y la app confirma el retiro.",
-"Si el código es incorrecto, el sistema deja reintentar. Después de tres errores la pantalla se pausa, y siempre hay ayuda y soporte si el casillero no abre.",
+"Mientras espera, sigue al camión en el mapa: sale del centro logístico, pasa por la base de reparto y llega al locker. Cuando el pedido está listo, recibe una notificación y tiene 72 horas para retirarlo. En el locker toca “Retirar mi pedido”, escanea el QR o escribe el código de seis dígitos. Se abre el casillero, retira su paquete, cierra la puerta y la app confirma el retiro.",
+"Si el código es incorrecto, el sistema deja reintentar y avisa cuántos intentos quedan. Después de tres errores la pantalla se pausa treinta segundos, para proteger el retiro. Y si el casillero no se abre, el usuario puede volver a intentar o contactar a soporte, y siempre tiene una pantalla de ayuda con los cuatro pasos.",
 "Gracias. Amazon Hub Locker: compra hoy, retirá cuando quieras."];
 const S=[];let acc=0;D.forEach(d=>{S.push({start:acc,d});acc+=d});window.TOTAL=acc;
 
@@ -163,8 +163,8 @@ phoneClip(1265,215,740,'A',segs,0.05,'0.04,0.8,up'));}
 /* ---- 9 Wireflow 2 ---- */
 {const names=['Buscar lockers','Elegir barrio','Ver mapa','Detalle del locker','Confirmar entrega','Revisar pedido','Compra confirmada'];
 const mk=['lockerlist','zone','map','detail','confirm','review','done'];
-const T=MARKS.A, a0=T.delivery, a1=T.done, fit=.84*16;
-const frac=i=>.06+((T[mk[i]]-a0)/(a1-a0))*fit/16*.93;
+const T=MARKS.A, a0=T.delivery, a1=T.done, fit=.86*20;
+const frac=i=>.05+((T[mk[i]]-a0)/(a1-a0))*fit/20*.97;
 SC.push(head('WIREFLOW · 2 DE 2','Intervención <span class="or">Hub Locker</span>')+
 names.map((n,i)=>`<div class="row a h" data-a="${frac(i)},0.5,left" ${hl(frac(i)+.01)} style="left:100px;top:${230+i*80}px"><span class="num or">${i+10}</span>${n}</div>`).join('')+`
 <div class="pill a h" data-a="0.90,0.6,up" ${hl(0.93)} style="left:100px;top:850px;width:960px;height:76px;font-size:30px;border-radius:20px"><b>Lo nuevo:&nbsp;</b>elegís dónde retirar antes de pagar.</div>
@@ -188,25 +188,29 @@ SC.push(head('EN USO','En <span class="or">uso</span>')+`
 <div class="cap a" data-a="0.16,0.5,up" style="position:absolute;left:100px;top:825px;width:830px"><b class="or" style="font-size:34px">En supermercados</b><span style="font-size:26px">Retirá tus compras mientras hacés tus compras del día.</span></div>
 <div class="cap a" data-a="0.50,0.5,up" style="position:absolute;left:990px;top:825px;width:830px"><b class="or" style="font-size:34px">En universidades</b><span style="font-size:26px">Recibí y retirá tus pedidos entre clases, sin desviarte.</span></div>`);
 /* ---- 12 Retiro (camión + locker) ---- */
-{const B=MARKS.B, C=MARKS.C;
-const segB=[['tracking','transit',2.4],['transit','stop',4.6],['stop','push',2.0],['push','notice',1.6],['notice','howto',3.2]];
-const segC=[['scan','kiosk',1.0],['kiosk','qr',3.0],['qr','verifying',1.6],['verifying','open',2.6],['open','thanks',2.2],['thanks','done',2.6]];
-const st1=[['Seguimiento con el camión',.03],['Notificación: pedido disponible',.22],['Tenés 72 h para retirarlo',.30],['Ver QR y código',.40]];
-const st2=[['Retirar mi pedido',.54],['Escanear QR o escribir el código',.62],['Se abre el casillero',.76],['Cerrás la puerta y la app confirma',.86]];
+{const d=32,B=MARKS.B,C=MARKS.C;
+const segB=[['tracking','transit',3.4],['transit','stop',6.2],['stop','push',2.8],['push','notice',2.1],['notice','howto',3.8]];
+const segC=[['scan','kiosk',1.4],['kiosk','qr',4.0],['qr','verifying',2.2],['verifying','open',3.0],['open','thanks',2.6],['thanks','done',2.2]];
+const wallOf=(segs,M,tc)=>{let w=0;for(const g of segs){const f=M[g[0]],t=M[g[1]];if(tc<=t)return w+g[2]*Math.max(0,(tc-f)/(t-f));w+=g[2]}return w};
+const sum=g=>g.reduce((x,y)=>x+y[2],0);
+const w1=.58, s2=.585, atB=.02, atC=s2+.02;
+const f1=tc=>atB+wallOf(segB,B,tc)/d, f2=tc=>atC+wallOf(segC,C,tc)/d;
+const st1=[['Seguimiento con el camión',f1(B.tracking)+.01],['Notificación: pedido disponible',f1(B.push)],['Tenés 72 h para retirarlo',f1(B.notice)],['Ver QR y código',f1(B.code)]];
+const st2=[['Retirar mi pedido',f2(C.kiosk)],['Escanear QR o escribir el código',f2(C.qr)],['Se abre el casillero',f2(C.open)],['Cerrás la puerta y la app confirma',f2(C.thanks)]];
 SC.push(head('WIREFLOW','Retiro en el <span class="or">locker</span>')+`
-<div class="abs" data-win="0.02,0.495" style="inset:0">`+
+<div class="abs" data-win="0.02,${w1}" style="inset:0">`+
 st1.map((s,i)=>`<div class="row a h" data-a="${s[1]},0.5,left" ${hl(s[1]+.01)} style="left:100px;top:${280+i*110}px"><span class="num or">${i+1}</span>${s[0]}</div>`).join('')+`
 <div class="abs" style="left:1010px;top:150px;width:800px;height:800px;border-radius:50%;background:var(--pan)"></div>`+
-phoneClip(1215,130,830,'B',segB,0.02,'0.02,0.6,up')+`</div>
-<div class="abs" data-win="0.505,0.995" style="inset:0">`+
+phoneClip(1215,130,830,'B',segB,atB,'0.02,0.6,up')+`</div>
+<div class="abs" data-win="${s2},0.995" style="inset:0">`+
 st2.map((s,i)=>`<div class="row a h" data-a="${s[1]},0.5,left" ${hl(s[1]+.01)} style="left:100px;top:${280+i*120}px;width:680px;font-size:32px"><span class="num">${i+1}</span><span>${s[0]}</span></div>`).join('')+`
-<div class="wide a" data-a="0.52,0.7,right" style="left:840px;top:200px;width:980px;height:735px"><img ${clip('C',segC,0.52)} style="width:100%;height:100%;object-fit:cover"></div></div>`);}
+<div class="wide a" data-a="${atC},0.7,right" style="left:840px;top:200px;width:980px;height:735px"><img ${clip('C',segC,atC)} style="width:100%;height:100%;object-fit:cover"></div></div>`);}
 /* ---- 13 Alternativas (locker real) ---- */
 {const E=MARKS.E;
-const segE=[['kiosk','pin',0.8],['pin','bad',3.4],['bad','locked',2.8],['locked','open',1.6],['open','stuck',1.4],['stuck','help',1.4]];
+const segE=[['kiosk','pin',1.0],['pin','bad',5.5],['bad','locked',4.2],['locked','open',3.2],['open','stuck',2.4],['stuck','help',2.9]];
 // tiempo de pared (s) en el que el clip llega al instante tClip, con el clip arrancando en at*13
 const wall=(tc)=>{let w=0;for(const g of segE){const f=E[g[0]],t=E[g[1]];if(tc<=t){return w+g[2]*Math.max(0,(tc-f)/(t-f))}w+=g[2]}return w};
-const at0=0.06,d=13,fr=tc=>at0+wall(tc)/d;
+const at0=0.04,d=22,fr=tc=>at0+wall(tc)/d;
 const rows=[['A','Ingresar código',3.4,'num or'],['B','Código incorrecto: reintentar',7.6,'num or'],['!','Tras 3 errores, pausa de 30 s',18.0,'num'],['C','No se abrió: reabrir o soporte',28.7,'num or'],['D','Ayuda en el locker',31.5,'num or']];
 SC.push(head('WIREFLOW · ALTERNATIVAS','Alternativas y <span class="or">errores</span>')+
 rows.map((r,i)=>`<div class="row a h" data-a="${fr(r[2])},0.5,left" ${hl(fr(r[2])+.01)} style="left:100px;top:${250+i*100}px;font-size:32px"><span class="${r[3]}">${r[0]}</span>${r[1]}</div>`).join('')+`
