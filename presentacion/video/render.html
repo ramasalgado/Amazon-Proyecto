@@ -44,7 +44,9 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-f
 <script src="marks.js"></script>
 <script>
 /* ============ Guion y duraciones (segundos) ============ */
-const D=[12,19,19,23,10,11,12,14,20,12,10,32,22,6];
+const AUD=[10.054,15.694,19.094,20.894,9.034,9.894,12.514,13.354,17.674,10.914,8.714,27.154,20.874,6.214];
+const LEAD=0.45,TAIL=0.65,NOSUB=true;
+const D=AUD.map(a=>Math.ceil((a+LEAD+TAIL)*30)/30);
 const SUB=[
 "Hola, soy Santiago y les presento Amazon Hub Locker, una experiencia de retiro de pedidos pensada para que tus pedidos lleguen en tus tiempos.",
 "El problema es que las entregas no se adaptan al usuario. Quien estudia y trabaja pasa el día afuera: hay horarios cambiantes, entregas fallidas y paquetes expuestos en la puerta. La pregunta es: ¿cómo dejamos que el usuario decida dónde y cuándo retirar?",
@@ -112,7 +114,7 @@ B.map((b,i)=>`<div class="panel pan a h" data-a="${b[2]},0.6,zoom" ${hl(b[2]+0.0
 SC.push(head('SOLUCIÓN','Una forma más flexible de <span class="or">recibir tus pedidos</span>')+
 F.map((f,i)=>`<div class="abs feat a h" data-a="${.10+i*.10},0.6,left" ${hl(.17+i*.10)} style="left:100px;top:${215+i*105}px;width:860px"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')+`
 <div class="abs a" data-a="0.03,1.0,zoom" style="left:1040px;top:190px;width:760px;height:760px;border-radius:50%;background:var(--or)"></div>`+
-phoneClip(1240,215,740,'A',[['lockerlist','confirm',.78*23]],0.10,'0.06,0.8,up')+`
+phoneClip(1240,215,740,'A',[['lockerlist','confirm',.78*D[3]]],0.10,'0.06,0.8,up')+`
 <div class="abs a" data-a="0.88,0.6,up" style="left:100px;top:880px;font-size:32px;font-weight:700"><span class="or">Resultado </span>Más autonomía. Menos dependencia de la entrega a domicilio.</div>`);}
 /* ---- 5 Moodboard ---- */
 SC.push(head('MOODBOARD','Referencias <span class="or">visuales</span>')+`
@@ -152,9 +154,9 @@ SC.push(head('UI KIT','<span class="or">Componentes</span>')+`
 /* ---- 8 Wireflow 1 ---- */
 {const names=['Bienvenida','Iniciar sesión','Inicio','Buscar','Categoría','Producto','Carrito','Checkout','Método de entrega'];
 const mk=['welcome','login','home',null,null,'product','cart','checkout','delivery'];
-const segs=[['welcome','delivery',.84*14]];
+const segs=[['welcome','delivery',.84*D[7]]];
 // fracción de la escena en la que aparece cada paso, alineada con la grabación
-const frac=i=>{const t=MARKS.A;const m=[0,t.login,t.home,t.home+1.5,t.home+3.0,t.product,t.cart,t.checkout,t.delivery][i];return .05+(m/t.delivery)*.84*.84*(i==0?0:1)+.04};
+const frac=i=>{const t=MARKS.A;const m=[0,t.login,t.home,t.home+1.5,t.home+3.0,t.product,t.cart-1.2,t.checkout-1.2,t.delivery-1.2][i];return .05+(m/t.delivery)*.84+.01};
 SC.push(head('WIREFLOW · 1 DE 2','Compra: el flujo que <span class="or">Amazon ya tiene</span>')+
 names.map((n,i)=>`<div class="row a h" data-a="${frac(i)},0.5,left" ${hl(frac(i)+.01)} style="left:100px;top:${215+i*66}px"><span class="num">${i+1}</span>${n}</div>`).join('')+`
 <div class="pill a" data-a="0.88,0.6,up" style="left:100px;top:835px;width:960px;height:84px;font-size:27px;border-radius:20px;white-space:normal;line-height:1.15;padding:0 28px;text-align:left;justify-content:flex-start"><span><b>En la pantalla 9 aparece la novedad:</b> Amazon Hub Locker como método de entrega, con envío gratis.</span></div>
@@ -163,8 +165,8 @@ phoneClip(1265,215,740,'A',segs,0.05,'0.04,0.8,up'));}
 /* ---- 9 Wireflow 2 ---- */
 {const names=['Buscar lockers','Elegir barrio','Ver mapa','Detalle del locker','Confirmar entrega','Revisar pedido','Compra confirmada'];
 const mk=['lockerlist','zone','map','detail','confirm','review','done'];
-const T=MARKS.A, a0=T.delivery, a1=T.done, fit=.86*20;
-const frac=i=>.05+((T[mk[i]]-a0)/(a1-a0))*fit/20*.97;
+const T=MARKS.A, a0=T.delivery, a1=T.done, fit=.86*D[8];
+const frac=i=>.05+((T[mk[i]]-1.2-a0)/(a1-a0))*fit/D[8]+.01;
 SC.push(head('WIREFLOW · 2 DE 2','Intervención <span class="or">Hub Locker</span>')+
 names.map((n,i)=>`<div class="row a h" data-a="${frac(i)},0.5,left" ${hl(frac(i)+.01)} style="left:100px;top:${230+i*80}px"><span class="num or">${i+10}</span>${n}</div>`).join('')+`
 <div class="pill a h" data-a="0.90,0.6,up" ${hl(0.93)} style="left:100px;top:850px;width:960px;height:76px;font-size:30px;border-radius:20px"><b>Lo nuevo:&nbsp;</b>elegís dónde retirar antes de pagar.</div>
@@ -188,15 +190,15 @@ SC.push(head('EN USO','En <span class="or">uso</span>')+`
 <div class="cap a" data-a="0.16,0.5,up" style="position:absolute;left:100px;top:825px;width:830px"><b class="or" style="font-size:34px">En supermercados</b><span style="font-size:26px">Retirá tus compras mientras hacés tus compras del día.</span></div>
 <div class="cap a" data-a="0.50,0.5,up" style="position:absolute;left:990px;top:825px;width:830px"><b class="or" style="font-size:34px">En universidades</b><span style="font-size:26px">Recibí y retirá tus pedidos entre clases, sin desviarte.</span></div>`);
 /* ---- 12 Retiro (camión + locker) ---- */
-{const d=32,B=MARKS.B,C=MARKS.C;
-const segB=[['tracking','transit',3.4],['transit','stop',6.2],['stop','push',2.8],['push','notice',2.1],['notice','howto',3.8]];
-const segC=[['scan','kiosk',1.4],['kiosk','qr',4.0],['qr','verifying',2.2],['verifying','open',3.0],['open','thanks',2.6],['thanks','done',2.2]];
+{const d=D[11],k=d/32,B=MARKS.B,C=MARKS.C;
+const segB=[['tracking','transit',3.4],['transit','stop',6.2],['stop','push',2.8],['push','notice',2.1],['notice','howto',3.8]].map(g=>[g[0],g[1],g[2]*k]);
+const segC=[['scan','kiosk',1.4],['kiosk','qr',4.0],['qr','verifying',2.2],['verifying','open',3.0],['open','thanks',2.6],['thanks','done',2.2]].map(g=>[g[0],g[1],g[2]*k]);
 const wallOf=(segs,M,tc)=>{let w=0;for(const g of segs){const f=M[g[0]],t=M[g[1]];if(tc<=t)return w+g[2]*Math.max(0,(tc-f)/(t-f));w+=g[2]}return w};
 const sum=g=>g.reduce((x,y)=>x+y[2],0);
-const w1=.58, s2=.585, atB=.02, atC=s2+.02;
+const w1=.58, s2=.585, atB=.02, atC=s2+.004;
 const f1=tc=>atB+wallOf(segB,B,tc)/d, f2=tc=>atC+wallOf(segC,C,tc)/d;
-const st1=[['Seguimiento con el camión',f1(B.tracking)+.01],['Notificación: pedido disponible',f1(B.push)],['Tenés 72 h para retirarlo',f1(B.notice)],['Ver QR y código',f1(B.code)]];
-const st2=[['Retirar mi pedido',f2(C.kiosk)],['Escanear QR o escribir el código',f2(C.qr)],['Se abre el casillero',f2(C.open)],['Cerrás la puerta y la app confirma',f2(C.thanks)]];
+const st1=[['Seguimiento con el camión',f1(B.tracking)+.01],['Notificación: pedido disponible',f1(26.3)],['Tenés 72 h para retirarlo',f1(29.1)],['Ver QR y código',f1(31.7)]];
+const st2=[['Retirar mi pedido',f2(2.6)],['Escanear QR o escribir el código',f2(5.3)],['Se abre el casillero',f2(9.2)],['Cerrás la puerta y la app confirma',f2(12.3)]];
 SC.push(head('WIREFLOW','Retiro en el <span class="or">locker</span>')+`
 <div class="abs" data-win="0.02,${w1}" style="inset:0">`+
 st1.map((s,i)=>`<div class="row a h" data-a="${s[1]},0.5,left" ${hl(s[1]+.01)} style="left:100px;top:${280+i*110}px"><span class="num or">${i+1}</span>${s[0]}</div>`).join('')+`
@@ -207,10 +209,11 @@ st2.map((s,i)=>`<div class="row a h" data-a="${s[1]},0.5,left" ${hl(s[1]+.01)} s
 <div class="wide a" data-a="${atC},0.7,right" style="left:840px;top:200px;width:980px;height:735px"><img ${clip('C',segC,atC)} style="width:100%;height:100%;object-fit:cover"></div></div>`);}
 /* ---- 13 Alternativas (locker real) ---- */
 {const E=MARKS.E;
-const segE=[['kiosk','pin',1.0],['pin','bad',5.5],['bad','locked',4.2],['locked','open',3.2],['open','stuck',2.4],['stuck','help',2.9]];
+const kE=D[12]/22;
+const segE=[['kiosk','pin',1.0],['pin','bad',5.5],['bad','locked',4.2],['locked','open',3.2],['open','stuck',2.4],['stuck','help',2.9]].map(g=>[g[0],g[1],g[2]*kE]);
 // tiempo de pared (s) en el que el clip llega al instante tClip, con el clip arrancando en at*13
 const wall=(tc)=>{let w=0;for(const g of segE){const f=E[g[0]],t=E[g[1]];if(tc<=t){return w+g[2]*Math.max(0,(tc-f)/(t-f))}w+=g[2]}return w};
-const at0=0.04,d=22,fr=tc=>at0+wall(tc)/d;
+const at0=0.04,d=D[12],fr=tc=>at0+wall(tc)/d;
 const rows=[['A','Ingresar código',3.4,'num or'],['B','Código incorrecto: reintentar',7.6,'num or'],['!','Tras 3 errores, pausa de 30 s',18.0,'num'],['C','No se abrió: reabrir o soporte',28.7,'num or'],['D','Ayuda en el locker',31.5,'num or']];
 SC.push(head('WIREFLOW · ALTERNATIVAS','Alternativas y <span class="or">errores</span>')+
 rows.map((r,i)=>`<div class="row a h" data-a="${fr(r[2])},0.5,left" ${hl(fr(r[2])+.01)} style="left:100px;top:${250+i*100}px;font-size:32px"><span class="${r[3]}">${r[0]}</span>${r[1]}</div>`).join('')+`
@@ -270,7 +273,7 @@ window.seek=async function(t){
  sc.querySelectorAll('[data-win]').forEach(el=>{const [w0,w1]=el.dataset.win.split(',').map(parseFloat);const a=w0*d,b=w1*d;let o=1;if(lt<a)o=0;else if(lt<a+.4)o=(lt-a)/.4;if(lt>b-.4)o=Math.max(0,Math.min(o,(b-lt)/.4));if(w1>.99&&lt>b-.4)o=Math.min(o,1);el.style.opacity=o});
  sc.querySelectorAll('.kb').forEach(el=>{el.style.transform=`scale(${1+.07*lt/d})`});
  if(i===13)seekConfetti(lt);
- subtitle(i,lt,d);
+ if(!NOSUB)subtitle(i,lt,d);
  const loads=[];
  clipEls.forEach(img=>{const c=img.__c;if(c.scene!==i)return;const ct=clipTime(c,lt,d);const idx=Math.max(1,Math.min(c.n,Math.floor(ct*30)+1));const src=`clips/${c.name}/f/${String(idx).padStart(5,'0')}.jpg`;if(img.__s!==src){img.__s=src;img.src=src;loads.push(img.decode().catch(()=>{}))}});
  await Promise.all(loads);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
