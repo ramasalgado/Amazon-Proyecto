@@ -6,14 +6,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-f
 .sc{position:absolute;inset:0;display:none}
 .abs{position:absolute}
 .logo{position:absolute;left:50%;top:92px;height:78px;transform:translateX(-50%)}
-.big{position:absolute;left:70px;right:70px;font-weight:800;line-height:1.08;text-align:center}
+.big{position:absolute;left:80px;right:80px;font-weight:800;line-height:1.08;text-align:center}
 .or{color:var(--or)}
 .kick{position:absolute;left:0;right:0;text-align:center;font-weight:700;letter-spacing:10px;color:var(--or);font-size:30px}
 .ph{position:absolute;aspect-ratio:402/874;border:14px solid #101216;border-radius:70px;overflow:hidden;background:#fff;box-shadow:0 0 0 3px #3a4352,0 40px 90px rgba(0,0,0,.6)}
 .ph::after{content:"";position:absolute;top:12px;left:50%;width:30%;height:3.6%;transform:translateX(-50%);background:#000;border-radius:999px;z-index:3}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .circ{position:absolute;border-radius:50%;background:var(--or)}
-.pill{position:absolute;left:50%;transform:translateX(-50%);background:var(--or);color:#13233A;font-weight:800;border-radius:999px;padding:22px 52px;font-size:44px;white-space:nowrap}
+.pill{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;background:var(--or);color:#13233A;font-weight:800;border-radius:999px;padding:22px 52px;font-size:44px;white-space:nowrap}
 .pol{position:absolute;background:#fff;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .pol img{display:block;width:100%;height:100%;object-fit:cover}
 .bar{position:absolute;left:0;bottom:0;height:10px;background:var(--or)}
@@ -27,41 +27,41 @@ const I='img/';const L=`<img class="logo" src="${I}logo-claro.png">`;
 // escenas: [duración, html]
 const SCN=[
 [3.6,`${L}
- <div class="circ" data-a="0,.8,pop" style="left:140px;top:560px;width:800px;height:800px"></div>
+ <div class="circ" data-a="0,.01,fade" style="left:140px;top:560px;width:800px;height:800px"></div>
  <div class="abs" data-a="0.2,.8,zoom" style="left:190px;top:500px;width:700px;height:930px;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6)"><img data-kb src="${I}locker-cierre.jpg" style="width:100%;height:100%;object-fit:cover"></div>
  <div class="big" data-a="0.3,.7,up" style="top:250px;font-size:84px">¿Y si tu pedido <span class="or">te espera</span>?</div>
  <div class="big" data-a="1.4,.7,up" style="top:1500px;font-size:60px;color:#fff">Cuando <span class="or">vos</span> podés.</div>`],
 [4,`${L}
  <div class="kick" data-a="0,.5,up" style="top:230px">EL PROBLEMA</div>
- <div class="big" data-a="0.1,.6,up" style="top:290px;font-size:78px">Horarios que <span class="or">no coinciden</span></div>
+ <div class="big" data-a="0.1,.6,up" style="top:290px;font-size:74px">Horarios que <span class="or">no coinciden</span></div>
  <div class="pol" data-a="0.6,.6,left" style="left:90px;top:640px;width:470px;height:470px;transform-origin:center"><img src="${I}prob1.jpg"></div>
  <div class="pol" data-a="1.3,.6,right" style="left:520px;top:900px;width:470px;height:470px"><img src="${I}prob2.jpg"></div>
  <div class="pol" data-a="2.0,.6,left" style="left:120px;top:1160px;width:470px;height:470px"><img src="${I}prob4.jpg"></div>
- <div class="pill" data-a="2.7,.5,pop" style="top:1730px;font-size:40px">Entregas fallidas · Paquetes expuestos</div>`],
+ <div class="pill" data-a="2.7,.5,pop" style="top:1700px;font-size:44px">Entregas fallidas</div>`],
 [5,`${L}
  <div class="kick" data-a="0,.5,up" style="top:230px">PASO 1</div>
- <div class="big" data-a="0.1,.6,up" style="top:290px;font-size:84px">Elegís <span class="or">dónde retirar</span></div>
- <div class="circ" data-a="0,.8,pop" style="left:90px;top:760px;width:900px;height:900px;opacity:.18"></div>
+ <div class="big" data-a="0.1,.6,up" style="top:290px;font-size:76px">Elegís <span class="or">dónde retirar</span></div>
+ <div class="circ" data-a="0,.01,fade" style="left:90px;top:760px;width:900px;height:900px;opacity:.18"></div>
  <div class="ph" data-a="0.3,.7,up" style="left:215px;top:520px;height:1260px"><img data-c="A,15.5,32.6"></div>`],
 [5,`${L}
  <div class="kick" data-a="0,.5,up" style="top:230px">PASO 2</div>
- <div class="big" data-a="0.1,.6,up" style="top:290px;font-size:84px">Seguís tu pedido <span class="or">en vivo</span></div>
+ <div class="big" data-a="0.1,.6,up" style="top:290px;font-size:76px">Seguís tu pedido <span class="or">en vivo</span></div>
  <div class="ph" data-a="0.3,.7,up" style="left:215px;top:520px;height:1260px"><img data-c="B,5.5,26.2"></div>`],
 [4.4,`${L}
  <div class="kick" data-a="0,.5,up" style="top:230px">PASO 3</div>
- <div class="big" data-a="0.1,.6,up" style="top:290px;font-size:84px">Tenés <span class="or">72 horas</span> para retirarlo</div>
+ <div class="big" data-a="0.1,.6,up" style="top:290px;font-size:76px">Tenés <span class="or">72 horas</span> para retirarlo</div>
  <div class="ph" data-a="0.3,.7,up" style="left:215px;top:560px;height:1220px"><img data-c="B,28.5,36.8"></div>`],
 [5,`${L}
  <div class="kick" data-a="0,.5,up" style="top:230px">PASO 4</div>
- <div class="big" data-a="0.1,.6,up" style="top:290px;font-size:84px">Escaneás y <span class="or">se abre</span></div>
+ <div class="big" data-a="0.1,.6,up" style="top:290px;font-size:76px">Escaneás y <span class="or">se abre</span></div>
  <div class="abs" data-a="0.3,.7,up" style="left:70px;top:560px;width:940px;height:705px;border-radius:30px;overflow:hidden;border:12px solid #101216;box-shadow:0 0 0 3px #3a4352,0 40px 90px rgba(0,0,0,.6)"><img data-c="C,3.4,15.2" style="width:100%;height:100%;object-fit:cover;display:block"></div>
  <div class="abs" data-a="0.9,.7,up" style="left:70px;top:1330px;width:940px;height:420px;border-radius:30px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6)"><img src="img/det-apertura.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>`],
 [4.6,`${L}
- <div class="circ" data-a="0,.8,pop" style="left:90px;top:520px;width:900px;height:900px"></div>
+ <div class="circ" data-a="0,.01,fade" style="left:90px;top:520px;width:900px;height:900px"></div>
  <div class="ph" data-a="0.2,.8,up" style="left:340px;top:640px;height:660px"><img src="${I}01-bienvenida.png"></div>
  <div class="abs" data-a="0.5,.8,zoom" style="left:580px;top:760px;width:380px;height:504px;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6)"><img src="${I}locker-cierre.jpg" style="width:100%;height:100%;object-fit:cover"></div>
- <div class="big" data-a="0.8,.8,up" style="top:1470px;font-size:92px">Tus pedidos,<br><span class="or">en tus tiempos.</span></div>
- <div class="pill" data-a="2.2,.6,pop" style="top:1750px;font-size:40px">Amazon Hub Locker</div>`]
+ <div class="big" data-a="0.8,.8,up" style="top:1470px;font-size:84px">Tus pedidos,<br><span class="or">en tus tiempos.</span></div>
+ <div class="pill" data-a="2.2,.6,pop" style="top:1720px;font-size:40px">Amazon Hub Locker</div>`]
 ];
 const S=[];let acc=0;SCN.forEach(s=>{S.push({start:acc,d:s[0]});acc+=s[0]});window.TOTAL=acc;
 const st=document.getElementById('st');
@@ -73,9 +73,9 @@ let cur=-1;
 window.seek=async t=>{
  let i=S.findIndex(s=>t>=s.start&&t<s.start+s.d);if(i<0)i=S.length-1;const lt=Math.min(t-S[i].start,S[i].d),d=S[i].d;
  if(i!==cur){els.forEach((e,k)=>e.style.display=k===i?'block':'none');cur=i}
- const sc=els[i];const fi=Math.min(1,lt/.3),fo=Math.min(1,(d-lt)/.25);sc.style.opacity=(i===S.length-1?1:Math.min(ease(fi),Math.max(0,fo)));
+ const sc=els[i];const fi=Math.min(1,lt/.3),fo=Math.min(1,(d-lt)/.25);sc.style.opacity=1;
  sc.querySelectorAll('[data-a]').forEach(el=>{const [at,dur,ty]=el.dataset.a.split(',');const p=Math.max(0,Math.min(1,(lt-+at)/+dur));const e=ease(p);let tr='',op=e;
-  if(ty==='up')tr=`translateY(${(1-e)*80}px)`;else if(ty==='left')tr=`translateX(${(1-e)*-160}px) rotate(${-5+5*e}deg)`;else if(ty==='right')tr=`translateX(${(1-e)*160}px) rotate(${5-5*e}deg)`;else if(ty==='zoom')tr=`scale(${.85+.15*e})`;else if(ty==='pop'){tr=`scale(${Math.max(0,back(p))})`;op=Math.min(1,p*3)}
+  if(ty==='up')tr=`translateY(${(1-e)*80}px)`;else if(ty==='left')tr=`translateX(${(1-e)*-160}px) `;else if(ty==='right')tr=`translateX(${(1-e)*160}px) `;else if(ty==='zoom')tr=`scale(${.85+.15*e})`;else if(ty==='pop'){tr=`scale(${Math.max(0,back(p))})`;op=Math.min(1,p*3)}
   if(el.classList.contains('circ')&&el.style.opacity!==''&&el.dataset.base===undefined)el.dataset.base=el.style.opacity;
   const base=el.dataset.base?+el.dataset.base:1;
   el.style.opacity=op*base;el.style.transform=(ty==='zoom'||ty==='pop'?tr:tr)});
