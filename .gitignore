@@ -3,3 +3,4 @@ node_modules/
 capturas-prototipo-iphone.zip
 *.mp4
 *.wav
+presentacion/video/*.onnx

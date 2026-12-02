@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+:root{--bg:#13233A;--pan:#1E3556;--or:#FF9900;--mu:#AEBBCF;--tx:#fff;--dk:#13233A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:Arial,"Liberation Sans","DejaVu Sans",sans-serif;color:var(--tx)}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.or{color:var(--or)}
+.lbl{position:absolute;left:100px;top:52px;font-size:22px;font-weight:700;letter-spacing:6px;color:var(--or)}
+.ttl{position:absolute;left:100px;top:90px;font-size:68px;font-weight:700;line-height:1.05;white-space:nowrap}
+.logo{position:absolute;right:100px;top:56px;height:62px}
+.sub{position:absolute;left:110px;right:110px;bottom:26px;text-align:center;font-size:34px;line-height:1.25;color:#fff;background:rgba(8,16,30,.82);padding:12px 26px;border-radius:16px;opacity:0}
+.pill{position:absolute;background:var(--or);color:var(--dk);font-weight:700;border-radius:999px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
+.pill.dk{background:var(--dk);color:#fff;border:3px solid #fff}
+.pill.wh{background:#fff;color:var(--dk)}
+.panel{position:absolute;background:var(--pan);border-radius:22px}
+.card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.card img{display:block;width:100%;height:100%;object-fit:contain}
+.ph{position:absolute;aspect-ratio:402/874;border:12px solid #101216;border-radius:58px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #3a4352,0 30px 70px rgba(0,0,0,.55)}
+.ph::after{content:"";position:absolute;top:10px;left:50%;width:30%;height:3.6%;transform:translateX(-50%);background:#000;border-radius:999px;z-index:3}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.wide{position:absolute;border-radius:24px;overflow:hidden;background:#0c121b;box-shadow:0 0 0 2px #3a4352,0 28px 70px rgba(0,0,0,.55)}
+.wide img{width:100%;display:block}
+.num{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--dk);font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;flex:none}
+.num.or{background:var(--or);color:var(--dk)}
+.row{position:absolute;display:flex;align-items:center;gap:22px;font-size:34px;font-weight:700}
+.feat b{display:block;color:var(--or);font-size:32px;margin-bottom:4px}
+.feat span{display:block;color:var(--mu);font-size:25px;line-height:1.25}
+.pol{position:absolute;background:#fff;padding:12px}
+.pol img{display:block;width:100%;height:100%;object-fit:cover}
+.cap b{display:block;font-size:30px;margin-bottom:4px}
+.cap span{display:block;color:var(--mu);font-size:24px;line-height:1.25}
+.pan-t{color:var(--or);font-size:32px;font-weight:700;margin-bottom:12px}
+.pan ul{list-style:none;color:var(--mu);font-size:27px;line-height:1.35}
+.pan li::before{content:"• ";color:var(--or)}
+.sw{position:absolute;width:104px;height:104px;border-radius:16px}
+.swl{position:absolute;width:140px;text-align:center;font-size:20px;color:var(--mu);line-height:1.2}
+.swl b{display:block;color:#fff;font-size:22px}
+.conf{position:absolute;width:18px;height:30px;border-radius:3px}
+</style></head><body>
+<div id="stage"></div>
+<script src="marks.js"></script>
+<script>
+/* ============ Guion y duraciones (segundos) ============ */
+const AUD=[7.407,17.649,17.242,19.709,7.639,8.394,9.172,11.640,15.823,10.228,8.374,24.951,19.569,5.452];
+const LEAD=0.45,TAIL=0.65,NOSUB=true;
+const D=AUD.map(a=>Math.ceil((a+LEAD+TAIL)*30)/30);
+const SUB=[
+"Hola, soy Santiago y les presento Amazon Hub Locker, una experiencia de retiro de pedidos pensada para que tus pedidos lleguen en tus tiempos.",
+"El problema es que las entregas no se adaptan al usuario. Quien estudia y trabaja pasa el día afuera: hay horarios cambiantes, entregas fallidas y paquetes expuestos en la puerta. La pregunta es: ¿cómo dejamos que el usuario decida dónde y cuándo retirar?",
+"Tomás tiene 22 años, estudia en la facultad y trabaja part-time. Compra online de dos a cuatro veces por mes, casi siempre desde el celular. Necesita autonomía, seguridad y flexibilidad. Y lo resume así: “Quiero recibir mis pedidos cuando me quede bien”.",
+"La solución es sumar Amazon Hub Locker al flujo de compra que ya existe. El usuario busca lockers cercanos, filtra por facultades o supermercados, los ve en mapa o en lista, consulta horarios y disponibilidad, sigue su pedido y retira con un código QR. Más autonomía, menos dependencia de la entrega a domicilio.",
+"Para el lenguaje visual nos inspiramos en los lockers de Amazon, sus cajas, el naranja de la marca y las apps de seguimiento de envíos.",
+"El sistema de diseño usa el logo de Amazon, un azul oscuro y el naranja de la marca, con colores de estado, y la tipografía Amazon Ember.",
+"Los componentes son botones, filtros, tarjetas de locker, avisos de estado, barra de navegación e íconos de trazo simple, siempre con un tono claro y cercano.",
+"El recorrido empieza con el flujo de compra que Amazon ya conoce: iniciar sesión, buscar, elegir producto, carrito y checkout. La novedad aparece en el método de entrega.",
+"Ahí el usuario elige Amazon Hub Locker, indica su barrio y ve los lockers cercanos, en lista o en mapa. Mira el detalle, confirma la entrega y paga. Es decir: elige dónde retirar antes de pagar, todo desde el celular y en pocos pasos.",
+"El Hub Locker es un sistema modular con pantalla táctil de 17 pulgadas, compartimentos de cuatro tamaños, escáner de QR y seguridad las 24 horas.",
+"Lo ubicamos donde el usuario ya está: en supermercados, para retirar mientras hace sus compras, y en universidades, entre clases.",
+"Mientras espera, sigue al camión en el mapa: sale del centro logístico, pasa por la base de reparto y llega al locker. Cuando el pedido está listo, recibe una notificación y tiene 72 horas para retirarlo. En el locker toca “Retirar mi pedido”, escanea el QR o escribe el código de seis dígitos. Se abre el casillero, retira su paquete, cierra la puerta y la app confirma el retiro.",
+"Si el código es incorrecto, el sistema deja reintentar y avisa cuántos intentos quedan. Después de tres errores la pantalla se pausa treinta segundos, para proteger el retiro. Y si el casillero no se abre, el usuario puede volver a intentar o contactar a soporte, y siempre tiene una pantalla de ayuda con los cuatro pasos.",
+"Gracias. Amazon Hub Locker: compra hoy, retirá cuando quieras."];
+const S=[];let acc=0;D.forEach(d=>{S.push({start:acc,d});acc+=d});window.TOTAL=acc;
+
+/* ============ Helpers de contenido ============ */
+const I='img/';
+const a=(at,dur,type,extra)=>`class="a${extra?' '+extra:''}" data-a="${at},${dur},${type}"`;
+const hl=(...f)=>`data-h="${f.join(',')}"`;
+const logo=`<img class="logo" src="${I}logo-claro.png">`;
+const head=(l,t)=>`<div class="lbl">${l}</div><div class="ttl a" data-a="0.02,0.7,left">${t}</div>${logo}`;
+const clip=(name,segs,at,dur)=>`data-clip="${name}" data-segs='${JSON.stringify(segs)}' data-at="${at}"`;
+const phoneClip=(x,y,h,name,segs,at,anim)=>`<div class="ph a" data-a="${anim}" style="left:${x}px;top:${y}px;height:${h}px"><img ${clip(name,segs,at)}></div>`;
+
+const SC=[];
+/* ---- 1 Portada ---- */
+SC.push(`
+<div class="abs a" data-a="0,1.0,zoom" style="left:1010px;top:110px;width:860px;height:860px;border-radius:50%;background:var(--or)"></div>
+<img class="logo a" data-a="0.02,0.6,fade" style="left:100px;top:70px;right:auto;height:70px" src="${I}logo-claro.png">
+<div class="abs a" data-a="0.04,0.6,fade" style="left:100px;top:200px;font-size:24px;font-weight:700;letter-spacing:5px;color:var(--mu)">TALLER DE PRODUCCIÓN V · MOMENTO 3</div>
+<div class="abs a" data-a="0.05,0.8,left" style="left:100px;top:250px;font-size:210px;font-weight:700;line-height:.95">Hub</div>
+<div class="abs a" data-a="0.12,0.8,left" style="left:100px;top:455px;font-size:210px;font-weight:700;line-height:.95;color:var(--or)">Locker</div>
+<div class="abs a" data-a="0.28,0.7,up" style="left:100px;top:710px;font-size:44px">Experiencia de retiro de pedidos</div>
+<div class="pill a h" data-a="0.40,0.6,pop" ${hl(0.80)} style="left:100px;top:790px;width:560px;height:80px;font-size:34px">Tus pedidos, en tus tiempos.</div>
+<div class="abs a" data-a="0.55,0.6,fade" style="left:100px;top:895px;font-size:24px;color:var(--mu)">Santiago Martinez Salgado Cotrone · Prof. Camila Peralta Ramos</div>
+<img class="abs a" data-a="0.20,0.9,zoom" style="left:1030px;top:230px;height:700px;transform-origin:center;rotate:-9deg" src="${I}13-detalle-del-locker.png">
+<img class="abs a" data-a="0.28,0.9,zoom" style="left:1530px;top:210px;height:700px;rotate:9deg" src="${I}26-codigo-de-retiro.png">
+<img class="abs a" data-a="0.14,0.9,up" style="left:1240px;top:110px;height:820px" src="${I}01-bienvenida.png">
+<div class="pill wh a" data-a="0.55,0.5,pop" style="left:1000px;top:800px;width:360px;height:66px;font-size:26px">✓ Tu pedido está listo</div>
+<div class="pill dk a" data-a="0.65,0.5,pop" style="left:1590px;top:120px;width:250px;height:100px;font-size:25px;white-space:normal;line-height:1.1;padding:0 18px">Tenés 72 h para retirarlo</div>
+`);
+/* ---- 2 Problemática ---- */
+{const P=[['prob1.jpg','Horarios variables','Estudio, trabajo y otras actividades con horarios cambiantes.',-3,.12,.30],['prob2.jpg','Entregas fallidas','Reprogramaciones y demoras en la entrega.',2,.22,.40],['prob3.jpg','Falta de autonomía','Depende del horario y la disponibilidad del repartidor.',-2,.32,.99],['prob4.jpg','Riesgo de exposición','El paquete puede quedar expuesto en la puerta.',3,.42,.50]];
+SC.push(head('PROBLEMÁTICA','Las entregas no <span class="or">se adaptan</span> al usuario')+`
+<div class="abs a" data-a="0.07,0.7,fade" style="left:100px;top:195px;width:1500px;font-size:32px;line-height:1.3;color:var(--mu)">Los jóvenes que estudian y trabajan pasan gran parte del día fuera de su domicilio y no siempre pueden estar presentes al recibir una compra online.</div>`+
+P.map((p,i)=>`<div class="a h" data-a="${p[4]},0.7,up" ${hl(p[5])} style="position:absolute;left:${100+i*440}px;top:330px;width:400px">
+<div class="pol" style="position:relative;width:400px;height:262px;rotate:${p[3]}deg"><img src="${I}${p[0]}"></div>
+<div class="cap" style="margin-top:26px"><b>${p[1]}</b><span>${p[2]}</span></div></div>`).join('')+`
+<div class="abs a h" data-a="0.66,0.7,up" ${hl(0.76)} style="left:100px;top:775px;width:1720px;height:160px;border-radius:22px;background:var(--or);color:var(--dk);padding:26px 40px">
+<div style="font-size:21px;font-weight:700;letter-spacing:5px">PREGUNTA DE DISEÑO</div>
+<div style="font-size:38px;font-weight:700;margin-top:10px;line-height:1.15">¿Cómo podemos permitir que el usuario decida dónde y cuándo retirar sus compras?</div></div>`);}
+/* ---- 3 Persona ---- */
+{const B=[['Necesidades',['Autonomía','Seguridad','Flexibilidad','Rapidez'],.50],['Problemas actuales',['No puede garantizar estar en su domicilio','Entregas fallidas por horarios incompatibles','Riesgo de robo del paquete en la puerta'],.58],['Cómo compra',['2 a 4 compras por mes','Casi siempre desde el celular','Tecnología, ropa, accesorios y artículos para la facultad'],.28],['Lugares que frecuenta',['La facultad','El supermercado'],.66]];
+SC.push(head('PERSONA','Tomás, <span class="or">22 años</span>')+`
+<div class="abs a" data-a="0.02,0.8,left" style="left:130px;top:250px;width:330px;height:700px;background:var(--or);border-radius:14px"></div>
+<img class="abs a" data-a="0.02,0.8,left" style="left:105px;top:225px;height:700px;border-radius:12px" src="${I}tomas.jpg">
+<div class="pill a" data-a="0.18,0.5,pop" style="left:60px;top:840px;width:300px;height:64px;font-size:26px">Estudia y trabaja</div>
+<div class="abs a" data-a="0.08,0.7,fade" style="left:520px;top:240px;width:360px;font-size:30px;line-height:1.3;color:var(--mu)">Estudiante universitario y trabajo part-time. Vive en un departamento compartido en CABA.</div>
+<div class="abs a h" data-a="0.80,0.8,pop" ${hl(0.82)} style="left:520px;top:560px;width:400px;font-size:42px;font-weight:700;line-height:1.2;color:var(--or)">“Quiero recibir mis pedidos cuando me quede bien.”</div>`+
+B.map((b,i)=>`<div class="panel pan a h" data-a="${b[2]},0.6,zoom" ${hl(b[2]+0.05)} style="left:${960+(i%2)*450}px;top:${250+Math.floor(i/2)*350}px;width:430px;height:330px;padding:28px 30px"><div class="pan-t">${b[0]}</div><ul>${b[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join(''));}
+/* ---- 4 Solución ---- */
+{const F=[['Buscar lockers cercanos','Puntos de retiro cerca de tu ubicación o dirección.'],['Filtrar ubicaciones','Por facultades, supermercados y otros lugares.'],['Mapa y listado','Los lockers en un mapa o en lista, con distancia y horarios.'],['Información del locker','Dirección, distancia, horarios y disponibilidad.'],['Seguimiento del pedido','El estado de tu entrega, con notificaciones.'],['Retiro digital','Un código QR o numérico para abrir el locker.']];
+SC.push(head('SOLUCIÓN','Una forma más flexible de <span class="or">recibir tus pedidos</span>')+
+F.map((f,i)=>`<div class="abs feat a h" data-a="${.10+i*.10},0.6,left" ${hl(.17+i*.10)} style="left:100px;top:${215+i*105}px;width:860px"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')+`
+<div class="abs a" data-a="0.03,1.0,zoom" style="left:1040px;top:190px;width:760px;height:760px;border-radius:50%;background:var(--or)"></div>`+
+phoneClip(1240,215,740,'A',[['lockerlist','confirm',.78*D[3]]],0.10,'0.06,0.8,up')+`
+<div class="abs a" data-a="0.88,0.6,up" style="left:100px;top:880px;font-size:32px;font-weight:700"><span class="or">Resultado </span>Más autonomía. Menos dependencia de la entrega a domicilio.</div>`);}
+/* ---- 5 Moodboard ---- */
+SC.push(head('MOODBOARD','Referencias <span class="or">visuales</span>')+`
+<div class="abs a" data-a="0.05,0.6,fade" style="left:100px;top:190px;font-size:30px;color:var(--mu)">Referencias para definir el lenguaje visual de Amazon Hub Locker.</div>
+${['131A22','FF9900','E5E7EB','FFFFFF'].map((c,i)=>`<div class="abs a" data-a="${.10+i*.05},0.4,pop" style="left:${1180+i*76}px;top:128px;width:58px;height:58px;border-radius:50%;background:#${c};border:3px solid ${i==0?'#AEBBCF':'transparent'}"></div>`).join('')}
+<div class="abs a" data-a="0.30,0.5,fade" style="left:1500px;top:122px;font-size:52px;font-weight:700">Aa</div>
+<div class="abs a" data-a="0.30,0.5,fade" style="left:1590px;top:128px;font-size:22px;line-height:1.3"><b>Amazon Ember</b><br><span style="color:var(--mu)">Tipografía de Amazon</span></div>
+<div class="abs a" data-a="0.04,0.9,left" style="left:120px;top:290px;width:1720px;height:700px;border-radius:14px;background:var(--or)"></div>
+<div class="abs a" data-a="0.04,1.0,zoom" style="left:100px;top:270px;width:1720px;height:679px;border-radius:14px;overflow:hidden"><img class="kb" src="${I}moodboard.jpg" style="width:100%;display:block"></div>`);
+/* ---- 6 UI Kit: sistema ---- */
+{const sw=(x,y,c,n,h,br,t)=>`<div class="sw a" data-a="${t},0.35,pop" style="left:${x}px;top:${y}px;background:#${c};${br?'border:2px solid #AEBBCF':''}"></div><div class="swl a" data-a="${t},0.35,fade" style="left:${x-18}px;top:${y+112}px"><b>${n}</b>${h}</div>`;
+SC.push(head('UI KIT','Sistema de <span class="or">diseño</span>')+`
+<div class="panel a" data-a="0.06,0.6,up" style="left:100px;top:230px;width:553px;height:690px"></div>
+<div class="abs a" data-a="0.10,0.5,fade" style="left:135px;top:262px;font-size:32px;font-weight:700;color:var(--or)">A · Logo</div>
+<div class="card a" data-a="0.12,0.5,zoom" style="left:135px;top:325px;width:483px;height:200px"><img src="${I}logo-oscuro.png" style="padding:36px"></div>
+<div class="card a" data-a="0.18,0.5,zoom" style="left:135px;top:570px;width:228px;height:130px"><img src="${I}logo-oscuro.png" style="padding:30px"></div>
+<div class="abs a" data-a="0.20,0.5,zoom" style="left:390px;top:570px;width:228px;height:130px;background:#0d1626;border-radius:22px"><img src="${I}logo-claro.png" style="width:100%;height:100%;object-fit:contain;padding:30px"></div>
+<div class="abs a" data-a="0.24,0.5,fade" style="left:135px;top:735px;width:480px;font-size:24px;color:var(--mu);line-height:1.3">Área de respeto: margen libre equivalente a la altura de la flecha del logo.</div>
+<div class="panel a" data-a="0.34,0.6,up" style="left:683px;top:230px;width:553px;height:690px"></div>
+<div class="abs a" data-a="0.38,0.5,fade" style="left:718px;top:262px;font-size:32px;font-weight:700;color:var(--or)">B · Paleta de colores</div>
+${sw(718,330,'FF9900','Naranja','#FF9900',0,.40)}${sw(842,330,'131A22','Oscuro','#131A22',1,.43)}${sw(966,330,'FFFFFF','Blanco','#FFFFFF',0,.46)}${sw(1090,330,'E5E7EB','Gris','#E5E7EB',0,.49)}
+<div class="abs a" data-a="0.52,0.4,fade" style="left:718px;top:520px;font-size:20px;font-weight:700;letter-spacing:4px;color:var(--mu)">ESTADOS</div>
+${sw(718,560,'16A34A','Éxito','#16A34A',0,.54)}${sw(842,560,'F59E0B','Aviso','#F59E0B',0,.57)}${sw(966,560,'EF4444','Error','#EF4444',0,.60)}${sw(1090,560,'3B82F6','Info','#3B82F6',0,.63)}
+<div class="panel a" data-a="0.62,0.6,up" style="left:1266px;top:230px;width:553px;height:690px"></div>
+<div class="abs a" data-a="0.66,0.5,fade" style="left:1301px;top:262px;font-size:32px;font-weight:700;color:var(--or)">C · Tipografía</div>
+<div class="abs a" data-a="0.68,0.5,zoom" style="left:1301px;top:320px;font-size:150px;font-weight:700;line-height:1">Aa</div>
+<div class="abs a" data-a="0.70,0.5,fade" style="left:1530px;top:352px;font-size:28px;line-height:1.3"><b>Amazon Ember</b><br><span style="color:var(--mu);font-size:22px">Regular · Medium · Bold</span></div>
+${[['Título · 24','Retirá tu pedido',34,1],['Subtítulo · 17','Confirmá tu compra',29,1],['Cuerpo · 15','Retirá cuando quieras.',25,0],['Secundario · 13','Tenés 72 h para retirarlo.',22,0],['Etiqueta · 12','CÓDIGO DE RETIRO',19,1]].map((r,i)=>`<div class="abs a" data-a="${.74+i*.04},0.4,left" style="left:1301px;top:${520+i*70}px;width:490px;display:flex;align-items:center"><span style="width:170px;font-size:20px;color:var(--mu)">${r[0]}</span><span style="font-size:${r[2]}px;font-weight:${r[3]?700:400}">${r[1]}</span></div>`).join('')}`);}
+/* ---- 7 Componentes ---- */
+SC.push(head('UI KIT','<span class="or">Componentes</span>')+`
+<div class="card a h" data-a="0.10,0.7,up" ${hl(0.14)} style="left:100px;top:225px;width:395px;height:700px"><img src="${I}kit-botones.png" style="padding:10px"></div>
+<div class="card a h" data-a="0.36,0.7,up" ${hl(0.42)} style="left:540px;top:225px;width:320px;height:700px"><img src="${I}kit-elementos.png" style="padding:10px"></div>
+<div class="abs a" data-a="0.62,0.5,fade" style="left:930px;top:225px;font-size:32px;font-weight:700;color:var(--or)">Íconos</div>
+<div class="card a h" data-a="0.64,0.7,left" ${hl(0.70)} style="left:930px;top:275px;width:890px;height:282px"><img src="${I}kit-iconos.png" style="padding:10px"></div>
+<div class="abs a" data-a="0.78,0.5,fade" style="left:930px;top:600px;font-size:32px;font-weight:700;color:var(--or)">Ilustraciones y estados</div>
+<div class="card a h" data-a="0.80,0.7,left" ${hl(0.88)} style="left:930px;top:650px;width:890px;height:210px"><img src="${I}kit-ilustraciones.png" style="padding:10px"></div>`);
+/* ---- 8 Wireflow 1 ---- */
+{const names=['Bienvenida','Iniciar sesión','Inicio','Buscar','Categoría','Producto','Carrito','Checkout','Método de entrega'];
+const mk=['welcome','login','home',null,null,'product','cart','checkout','delivery'];
+const segs=[['welcome','delivery',.84*D[7]]];
+// fracción de la escena en la que aparece cada paso, alineada con la grabación
+const frac=i=>{const t=MARKS.A;const m=[0,t.login,t.home,t.home+1.5,t.home+3.0,t.product,t.cart-1.2,t.checkout-1.2,t.delivery-1.2][i];return .05+(m/t.delivery)*.84+.01};
+SC.push(head('WIREFLOW · 1 DE 2','Compra: el flujo que <span class="or">Amazon ya tiene</span>')+
+names.map((n,i)=>`<div class="row a h" data-a="${frac(i)},0.5,left" ${hl(frac(i)+.01)} style="left:100px;top:${215+i*66}px"><span class="num">${i+1}</span>${n}</div>`).join('')+`
+<div class="pill a" data-a="0.88,0.6,up" style="left:100px;top:835px;width:960px;height:84px;font-size:27px;border-radius:20px;white-space:normal;line-height:1.15;padding:0 28px;text-align:left;justify-content:flex-start"><span><b>En la pantalla 9 aparece la novedad:</b> Amazon Hub Locker como método de entrega, con envío gratis.</span></div>
+<div class="abs a" data-a="0.04,0.9,zoom" style="left:1085px;top:195px;width:700px;height:760px;border-radius:50%;background:var(--pan)"></div>`+
+phoneClip(1265,215,740,'A',segs,0.05,'0.04,0.8,up'));}
+/* ---- 9 Wireflow 2 ---- */
+{const names=['Buscar lockers','Elegir barrio','Ver mapa','Detalle del locker','Confirmar entrega','Revisar pedido','Compra confirmada'];
+const mk=['lockerlist','zone','map','detail','confirm','review','done'];
+const T=MARKS.A, a0=T.delivery, a1=T.done, fit=.86*D[8];
+const frac=i=>.05+((T[mk[i]]-1.2-a0)/(a1-a0))*fit/D[8]+.01;
+SC.push(head('WIREFLOW · 2 DE 2','Intervención <span class="or">Hub Locker</span>')+
+names.map((n,i)=>`<div class="row a h" data-a="${frac(i)},0.5,left" ${hl(frac(i)+.01)} style="left:100px;top:${230+i*80}px"><span class="num or">${i+10}</span>${n}</div>`).join('')+`
+<div class="pill a h" data-a="0.90,0.6,up" ${hl(0.93)} style="left:100px;top:850px;width:960px;height:76px;font-size:30px;border-radius:20px"><b>Lo nuevo:&nbsp;</b>elegís dónde retirar antes de pagar.</div>
+<div class="abs a" data-a="0.04,0.9,zoom" style="left:1085px;top:195px;width:700px;height:760px;border-radius:50%;background:var(--pan)"></div>`+
+phoneClip(1265,215,740,'A',[['delivery','done',fit]],0.05,'0.04,0.8,up'));}
+/* ---- 10 El Hub Locker ---- */
+{const R=[['det-pantalla.jpg','Pantalla táctil de 17"','Interfaz simple e intuitiva.',.12],['det-apertura.jpg','Módulos de distintos tamaños','S, M, L y XL para todo tipo de compras.',.27],['det-escaner.jpg','Escáner de QR','Lee el código desde la app para retirar.',.55],['det-seguridad.jpg','Seguridad 24/7','Cámaras y sistema de monitoreo.',.72]];
+SC.push(head('LOCKER','El Hub <span class="or">Locker</span>')+`
+<div class="abs a" data-a="0.04,0.6,fade" style="left:100px;top:190px;width:800px;font-size:30px;line-height:1.3;color:var(--mu)">Sistema modular de lockers para el retiro seguro y flexible de compras de Amazon.</div>`+
+R.map((r,i)=>`<div class="abs a h" data-a="${r[3]},0.6,left" ${hl(r[3]+.03)} style="left:100px;top:${300+i*155}px;width:840px;height:130px;display:flex;gap:26px;align-items:center"><img src="${I}${r[0]}" style="width:220px;height:127px;object-fit:cover;border-radius:12px"><div class="feat" style="font-size:1px"><b style="color:#fff;font-size:34px">${r[1]}</b><span style="font-size:26px">${r[2]}</span></div></div>`).join('')+`
+<div class="abs a" data-a="0.05,0.8,right" style="left:995px;top:260px;width:840px;height:508px;background:var(--or);border-radius:14px;transform-origin:left"></div>
+<div class="abs a" data-a="0.05,0.9,right" style="left:975px;top:240px;width:840px;height:508px;border-radius:14px;overflow:hidden"><img class="kb" src="${I}lockers.jpg" style="width:100%;display:block"></div>
+${[['S','30×30×40','Accesorios'],['M','45×30×40','Medianos'],['L','45×40×50','Varios'],['XL','60×50×60','Grandes']].map((m,i)=>`<div class="panel a" data-a="${.30+i*.06},0.4,pop" style="left:${975+i*214}px;top:790px;width:198px;height:130px;padding:16px 18px"><div style="font-size:36px;font-weight:700;color:var(--or)">${m[0]}</div><div style="font-size:22px;font-weight:700;margin-top:6px">${m[1]} cm</div><div style="font-size:20px;color:var(--mu)">${m[2]}</div></div>`).join('')}`);}
+/* ---- 11 En uso ---- */
+SC.push(head('EN USO','En <span class="or">uso</span>')+`
+<div class="abs a" data-a="0.04,0.6,fade" style="left:100px;top:190px;font-size:32px;color:var(--mu)">Dos ubicaciones ideales para estar más cerca tuyo.</div>
+<div class="abs a h" data-a="0.06,0.8,left" ${hl(0.2)} style="left:100px;top:270px;width:830px;height:525px;border-radius:20px;overflow:hidden;border:5px solid var(--or)"><img class="kb" src="${I}uso-super.jpg" style="width:100%;display:block"></div>
+<div class="abs a h" data-a="0.38,0.8,right" ${hl(0.52)} style="left:990px;top:270px;width:830px;height:525px;border-radius:20px;overflow:hidden;border:5px solid var(--or)"><img class="kb" src="${I}uso-uni.jpg" style="width:100%;display:block"></div>
+<div class="pill a" data-a="0.22,0.5,pop" style="left:160px;top:250px;width:470px;height:62px;font-size:28px">Retiro rápido y conveniente</div>
+<div class="pill a" data-a="0.54,0.5,pop" style="left:1050px;top:250px;width:420px;height:62px;font-size:28px">Acceso para estudiantes</div>
+<div class="cap a" data-a="0.16,0.5,up" style="position:absolute;left:100px;top:825px;width:830px"><b class="or" style="font-size:34px">En supermercados</b><span style="font-size:26px">Retirá tus compras mientras hacés tus compras del día.</span></div>
+<div class="cap a" data-a="0.50,0.5,up" style="position:absolute;left:990px;top:825px;width:830px"><b class="or" style="font-size:34px">En universidades</b><span style="font-size:26px">Recibí y retirá tus pedidos entre clases, sin desviarte.</span></div>`);
+/* ---- 12 Retiro (camión + locker) ---- */
+{const d=D[11],k=d/32,B=MARKS.B,C=MARKS.C;
+const segB=[['tracking','transit',3.4],['transit','stop',6.2],['stop','push',2.8],['push','notice',2.1],['notice','howto',3.8]].map(g=>[g[0],g[1],g[2]*k]);
+const segC=[['scan','kiosk',1.4],['kiosk','qr',4.0],['qr','verifying',2.2],['verifying','open',3.0],['open','thanks',2.6],['thanks','done',2.2]].map(g=>[g[0],g[1],g[2]*k]);
+const wallOf=(segs,M,tc)=>{let w=0;for(const g of segs){const f=M[g[0]],t=M[g[1]];if(tc<=t)return w+g[2]*Math.max(0,(tc-f)/(t-f));w+=g[2]}return w};
+const sum=g=>g.reduce((x,y)=>x+y[2],0);
+const w1=.58, s2=.585, atB=.02, atC=s2+.004;
+const f1=tc=>atB+wallOf(segB,B,tc)/d, f2=tc=>atC+wallOf(segC,C,tc)/d;
+const st1=[['Seguimiento con el camión',f1(B.tracking)+.01],['Notificación: pedido disponible',f1(26.3)],['Tenés 72 h para retirarlo',f1(29.1)],['Ver QR y código',f1(31.7)]];
+const st2=[['Retirar mi pedido',f2(2.6)],['Escanear QR o escribir el código',f2(5.3)],['Se abre el casillero',f2(9.2)],['Cerrás la puerta y la app confirma',f2(12.3)]];
+SC.push(head('WIREFLOW','Retiro en el <span class="or">locker</span>')+`
+<div class="abs" data-win="0.02,${w1}" style="inset:0">`+
+st1.map((s,i)=>`<div class="row a h" data-a="${s[1]},0.5,left" ${hl(s[1]+.01)} style="left:100px;top:${280+i*110}px"><span class="num or">${i+1}</span>${s[0]}</div>`).join('')+`
+<div class="abs" style="left:1010px;top:150px;width:800px;height:800px;border-radius:50%;background:var(--pan)"></div>`+
+phoneClip(1215,130,830,'B',segB,atB,'0.02,0.6,up')+`</div>
+<div class="abs" data-win="${s2},0.995" style="inset:0">`+
+st2.map((s,i)=>`<div class="row a h" data-a="${s[1]},0.5,left" ${hl(s[1]+.01)} style="left:100px;top:${280+i*120}px;width:680px;font-size:32px"><span class="num">${i+1}</span><span>${s[0]}</span></div>`).join('')+`
+<div class="wide a" data-a="${atC},0.7,right" style="left:840px;top:200px;width:980px;height:735px"><img ${clip('C',segC,atC)} style="width:100%;height:100%;object-fit:cover"></div></div>`);}
+/* ---- 13 Alternativas (locker real) ---- */
+{const E=MARKS.E;
+const kE=D[12]/22;
+const segE=[['kiosk','pin',1.0],['pin','bad',5.5],['bad','locked',4.2],['locked','open',3.2],['open','stuck',2.4],['stuck','help',2.9]].map(g=>[g[0],g[1],g[2]*kE]);
+// tiempo de pared (s) en el que el clip llega al instante tClip, con el clip arrancando en at*13
+const wall=(tc)=>{let w=0;for(const g of segE){const f=E[g[0]],t=E[g[1]];if(tc<=t){return w+g[2]*Math.max(0,(tc-f)/(t-f))}w+=g[2]}return w};
+const at0=0.04,d=D[12],fr=tc=>at0+wall(tc)/d;
+const rows=[['A','Ingresar código',3.4,'num or'],['B','Código incorrecto: reintentar',7.6,'num or'],['!','Tras 3 errores, pausa de 30 s',18.0,'num'],['C','No se abrió: reabrir o soporte',28.7,'num or'],['D','Ayuda en el locker',31.5,'num or']];
+SC.push(head('WIREFLOW · ALTERNATIVAS','Alternativas y <span class="or">errores</span>')+
+rows.map((r,i)=>`<div class="row a h" data-a="${fr(r[2])},0.5,left" ${hl(fr(r[2])+.01)} style="left:100px;top:${250+i*100}px;font-size:32px"><span class="${r[3]}">${r[0]}</span>${r[1]}</div>`).join('')+`
+<div class="pill a h" data-a="0.74,0.6,up" ${hl(0.80)} style="left:100px;top:775px;width:900px;height:72px;font-size:27px;justify-content:flex-start;padding:0 30px"><b>3 códigos incorrectos:&nbsp;</b>la pantalla se pausa 30 segundos</div>
+<div class="pill a h" data-a="0.82,0.6,up" ${hl(0.88)} style="left:100px;top:860px;width:900px;height:72px;font-size:27px;justify-content:flex-start;padding:0 30px"><b>40 s sin tocarla:&nbsp;</b>vuelve a la pantalla de inicio</div>
+<div class="abs a" data-a="0.03,0.9,zoom" style="left:1060px;top:170px;width:730px;height:780px;border-radius:50%;background:var(--pan)"></div>
+<div class="wide a" data-a="0.04,0.8,up" style="left:1130px;top:160px;width:590px;height:793px"><img ${clip('E',segE,at0)} style="width:100%;height:100%;object-fit:cover"></div>`);}
+/* ---- 14 Gracias ---- */
+SC.push(`
+<div class="abs a" data-a="0,0.9,zoom" style="left:1000px;top:90px;width:900px;height:900px;border-radius:50%;background:var(--or)"></div>
+<img class="logo a" data-a="0.02,0.5,fade" style="left:100px;top:70px;right:auto;height:70px" src="${I}logo-claro.png">
+<div class="abs a" data-a="0.05,0.8,pop" style="left:100px;top:270px;font-size:165px;font-weight:700;line-height:1">¡Gracias!</div>
+<div class="abs a" data-a="0.30,0.6,up" style="left:100px;top:520px;font-size:48px;font-weight:700;color:var(--or)">Tus pedidos, en tus tiempos.</div>
+<div class="pill a h" data-a="0.45,0.6,pop" ${hl(0.75)} style="left:100px;top:625px;width:720px;height:86px;font-size:34px">COMPRA HOY, RETIRÁ CUANDO QUIERAS</div>
+<div class="abs a" data-a="0.55,0.6,up" style="left:100px;top:750px;width:720px;height:130px;border-radius:20px;background:var(--pan);border:3px solid var(--or);padding:24px 34px"><div style="font-size:34px;font-weight:700;color:var(--or)">Probalo vos</div><div style="font-size:28px;margin-top:6px">Prototipo navegable en Netlify</div></div>
+<div class="abs a" data-a="0.65,0.5,fade" style="left:100px;top:905px;font-size:22px;color:var(--mu)">Santiago Martinez Salgado Cotrone · Prof. Camila Peralta Ramos</div>
+<div class="abs a" data-a="0.18,0.8,left" style="left:880px;top:250px;width:420px;height:560px;background:#fff;rotate:-7deg"></div>
+<img class="abs a" data-a="0.18,0.8,left" style="left:890px;top:262px;width:400px;height:530px;object-fit:cover;rotate:-7deg" src="${I}locker-cierre.jpg">
+<img class="abs a" data-a="0.28,0.8,right" style="left:1560px;top:210px;height:700px;rotate:9deg" src="${I}26-codigo-de-retiro.png">
+<img class="abs a" data-a="0.22,0.8,up" style="left:1240px;top:110px;height:820px" src="${I}39-retiro-completado.png">
+<div class="pill dk a" data-a="0.60,0.5,pop" style="left:1640px;top:130px;width:240px;height:100px;font-size:25px;white-space:normal;line-height:1.1;padding:0 16px">Tenés 72 h para retirarlo</div>
+<div class="pill dk a" data-a="0.70,0.5,pop" style="left:900px;top:840px;width:340px;height:66px;font-size:26px">¡Retiro completado!</div>
+<div id="confetti"></div>`);
+
+/* ============ Montaje ============ */
+const stage=document.getElementById('stage');
+const scenes=SC.map((html,i)=>{const el=document.createElement('section');el.className='scene';el.innerHTML=html+'<div class="sub"></div>';stage.appendChild(el);return el});
+const MARK=(r)=>{const [n,k]=r.split('.');return MARKS[n][k]};
+/* clips */
+const clipEls=[];
+scenes.forEach((sc,i)=>sc.querySelectorAll('[data-clip]').forEach(img=>{
+  const name=img.dataset.clip,segs=JSON.parse(img.dataset.segs);
+  img.__c={name,segs:segs.map(s=>[MARKS[name][s[0]],MARKS[name][s[1]],s[2]]),at:parseFloat(img.dataset.at),scene:i,n:MARKS[name]._n};
+  clipEls.push(img)}));
+function clipTime(c,lt,d){let t0=c.at*d;if(lt<=t0)return c.segs[0][0];let x=lt-t0;for(const s of c.segs){if(x<=s[2])return s[0]+(s[1]-s[0])*(x/s[2]);x-=s[2]}return c.segs[c.segs.length-1][1]}
+/* animaciones */
+const ease=x=>1-Math.pow(1-x,3), back=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function anim(el,lt,d){const [at,dur,type]=el.dataset.a.split(',');const p=Math.max(0,Math.min(1,(lt-parseFloat(at)*d)/parseFloat(dur)));const e=ease(p);let tr='',op=e;
+ switch(type){case'up':tr=`translateY(${(1-e)*60}px)`;break;case'left':tr=`translateX(${(1-e)*-90}px)`;break;case'right':tr=`translateX(${(1-e)*90}px)`;break;case'zoom':tr=`scale(${.82+.18*e})`;break;case'pop':{const b=back(p);tr=`scale(${Math.max(0,b)})`;op=Math.min(1,p*3);break}case'fade':tr='';break}
+ el.style.opacity=op;el.style.transform=tr}
+function glow(el,lt,d){const fs=el.dataset.h.split(',').map(parseFloat);let v=0;for(const f of fs){const x=(lt-f*d)/1.5;if(x>0&&x<1)v=Math.max(v,Math.sin(Math.PI*x))}el.style.filter=v>0.001?`drop-shadow(0 0 ${26*v}px rgba(255,153,0,${.95*v})) brightness(${1+.10*v})`:''}
+/* confeti */
+const confetti=document.getElementById('confetti');const CF=[];for(let i=0;i<46;i++){const e=document.createElement('div');e.className='conf';e.style.background=['#FF9900','#FFFFFF','#3B82F6','#16A34A'][i%4];confetti.appendChild(e);CF.push({e,x:880+(i*173)%1000,sp:160+(i*37)%220,ph:(i*0.61)%6,rot:(i*47)%360,sway:20+(i%5)*10})}
+function seekConfetti(lt){CF.forEach((c,i)=>{const t=lt+c.ph;const y=((t*c.sp)%1180)-80;c.e.style.transform=`translate(${c.x+Math.sin(t*2+i)*c.sway}px,${y}px) rotate(${c.rot+t*160}deg)`;c.e.style.opacity=lt>0.3?1:0})}
+/* subtítulos */
+const sentences=SUB.map(s=>s.split(/(?<=[.!?:])\s+/));
+function subtitle(i,lt,d){const el=scenes[i].querySelector('.sub');const ss=sentences[i];const tot=ss.reduce((a,s)=>a+s.length,0);const t0=.4,t1=d-.3;let acc=0,cur=-1;for(let k=0;k<ss.length;k++){const a=t0+(t1-t0)*acc/tot;acc+=ss[k].length;const b=t0+(t1-t0)*acc/tot;if(lt>=a&&lt<b){cur=k;break}}
+ if(cur<0){el.style.opacity=0;return}el.textContent=ss[cur];el.style.opacity=1}
+/* seek */
+let cur=-1;
+window.seek=async function(t){
+ let i=S.findIndex((s,k)=>t>=s.start&&t<s.start+s.d);if(i<0)i=S.length-1;const {start,d}=S[i];const lt=Math.min(t-start,d);
+ if(i!==cur){scenes.forEach((s,k)=>s.style.display=k===i?'block':'none');cur=i}
+ const sc=scenes[i];const fi=Math.min(1,lt/0.45);sc.style.opacity=ease(fi);sc.style.transform=`scale(${.985+.015*ease(fi)})`;
+ sc.querySelectorAll('.a').forEach(el=>anim(el,lt,d));
+ sc.querySelectorAll('[data-h]').forEach(el=>glow(el,lt,d));
+ sc.querySelectorAll('[data-win]').forEach(el=>{const [w0,w1]=el.dataset.win.split(',').map(parseFloat);const a=w0*d,b=w1*d;let o=1;if(lt<a)o=0;else if(lt<a+.4)o=(lt-a)/.4;if(lt>b-.4)o=Math.max(0,Math.min(o,(b-lt)/.4));if(w1>.99&&lt>b-.4)o=Math.min(o,1);el.style.opacity=o});
+ sc.querySelectorAll('.kb').forEach(el=>{el.style.transform=`scale(${1+.07*lt/d})`});
+ if(i===13)seekConfetti(lt);
+ if(!NOSUB)subtitle(i,lt,d);
+ const loads=[];
+ clipEls.forEach(img=>{const c=img.__c;if(c.scene!==i)return;const ct=clipTime(c,lt,d);const idx=Math.max(1,Math.min(c.n,Math.floor(ct*30)+1));const src=`clips/${c.name}/f/${String(idx).padStart(5,'0')}.jpg`;if(img.__s!==src){img.__s=src;img.src=src;loads.push(img.decode().catch(()=>{}))}});
+ await Promise.all(loads);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+};
+window.READY=true;
+</script></body></html>
