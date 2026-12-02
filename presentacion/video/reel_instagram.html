@@ -27,7 +27,7 @@ const I='img/';const L=`<img class="logo" src="${I}logo-claro.png">`;
 // escenas: [duración, html]
 const SCN=[
 [3.6,`${L}
- <div class="circ" data-a="0,.01,fade" style="left:140px;top:560px;width:800px;height:800px"></div>
+ <div class="circ" style="left:140px;top:560px;width:800px;height:800px"></div>
  <div class="abs" data-a="0.2,.8,zoom" style="left:190px;top:500px;width:700px;height:930px;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6)"><img data-kb src="${I}locker-cierre.jpg" style="width:100%;height:100%;object-fit:cover"></div>
  <div class="big" data-a="0.3,.7,up" style="top:250px;font-size:84px">¿Y si tu pedido <span class="or">te espera</span>?</div>
  <div class="big" data-a="1.4,.7,up" style="top:1500px;font-size:60px;color:#fff">Cuando <span class="or">vos</span> podés.</div>`],
@@ -41,7 +41,7 @@ const SCN=[
 [5,`${L}
  <div class="kick" data-a="0,.5,up" style="top:230px">PASO 1</div>
  <div class="big" data-a="0.1,.6,up" style="top:290px;font-size:76px">Elegís <span class="or">dónde retirar</span></div>
- <div class="circ" data-a="0,.01,fade" style="left:90px;top:760px;width:900px;height:900px;opacity:.18"></div>
+ <div class="circ" style="left:90px;top:760px;width:900px;height:900px;opacity:.18"></div>
  <div class="ph" data-a="0.3,.7,up" style="left:215px;top:520px;height:1260px"><img data-c="A,15.5,32.6"></div>`],
 [5,`${L}
  <div class="kick" data-a="0,.5,up" style="top:230px">PASO 2</div>
@@ -57,7 +57,7 @@ const SCN=[
  <div class="abs" data-a="0.3,.7,up" style="left:70px;top:560px;width:940px;height:705px;border-radius:30px;overflow:hidden;border:12px solid #101216;box-shadow:0 0 0 3px #3a4352,0 40px 90px rgba(0,0,0,.6)"><img data-c="C,3.4,15.2" style="width:100%;height:100%;object-fit:cover;display:block"></div>
  <div class="abs" data-a="0.9,.7,up" style="left:70px;top:1330px;width:940px;height:420px;border-radius:30px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6)"><img src="img/det-apertura.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>`],
 [4.6,`${L}
- <div class="circ" data-a="0,.01,fade" style="left:90px;top:520px;width:900px;height:900px"></div>
+ <div class="circ" style="left:90px;top:520px;width:900px;height:900px"></div>
  <div class="ph" data-a="0.2,.8,up" style="left:340px;top:640px;height:660px"><img src="${I}01-bienvenida.png"></div>
  <div class="abs" data-a="0.5,.8,zoom" style="left:580px;top:760px;width:380px;height:504px;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6)"><img src="${I}locker-cierre.jpg" style="width:100%;height:100%;object-fit:cover"></div>
  <div class="big" data-a="0.8,.8,up" style="top:1470px;font-size:84px">Tus pedidos,<br><span class="or">en tus tiempos.</span></div>
@@ -76,9 +76,7 @@ window.seek=async t=>{
  const sc=els[i];const fi=Math.min(1,lt/.3),fo=Math.min(1,(d-lt)/.25);sc.style.opacity=1;
  sc.querySelectorAll('[data-a]').forEach(el=>{const [at,dur,ty]=el.dataset.a.split(',');const p=Math.max(0,Math.min(1,(lt-+at)/+dur));const e=ease(p);let tr='',op=e;
   if(ty==='up')tr=`translateY(${(1-e)*80}px)`;else if(ty==='left')tr=`translateX(${(1-e)*-160}px) `;else if(ty==='right')tr=`translateX(${(1-e)*160}px) `;else if(ty==='zoom')tr=`scale(${.85+.15*e})`;else if(ty==='pop'){tr=`scale(${Math.max(0,back(p))})`;op=Math.min(1,p*3)}
-  if(el.classList.contains('circ')&&el.style.opacity!==''&&el.dataset.base===undefined)el.dataset.base=el.style.opacity;
-  const base=el.dataset.base?+el.dataset.base:1;
-  el.style.opacity=op*base;el.style.transform=(ty==='zoom'||ty==='pop'?tr:tr)});
+  el.style.opacity=op;el.style.transform=(ty==='zoom'||ty==='pop'?tr:tr)});
  sc.querySelectorAll('[data-kb]').forEach(el=>el.style.transform=`scale(${1+.08*lt/d})`);
  const loads=[];
  clips.forEach(c=>{if(c.i!==i)return;const x=Math.max(0,Math.min(1,(lt-.3)/(d-.6)));const ct=c.a+(c.b-c.a)*x;const idx=Math.max(1,Math.min(c.N,Math.floor(ct*30)+1));const src=`clips/${c.n}/f/${String(idx).padStart(5,'0')}.jpg`;if(c.im.__s!==src){c.im.__s=src;c.im.src=src;loads.push(c.im.decode().catch(()=>{}))}});
