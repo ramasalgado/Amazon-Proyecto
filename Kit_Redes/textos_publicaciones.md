@@ -1,7 +1,7 @@
 # Kit de redes · Objeto autómata
 
-## Instagram · carrusel (6 slides, 1080×1350)
-Orden: ig_01 → ig_06
+## Instagram · carrusel (4 slides, 1080×1350)
+Orden: ig_01 portada → ig_02 piezas y origen → ig_03 cómo funciona → ig_04 panel
 
 **Copy:**
 Objeto autómata ⚙️✨
